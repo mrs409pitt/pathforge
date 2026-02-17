@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PathForge — Build Your Career Path</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FAFAF8;--surface:#FFFFFF;--surface-alt:#F3F2EF;--border:#E4E2DC;--border-focus:#C8C5BB;
+  --text:#1A1A18;--text-mid:#4A4A45;--text-dim:#8A8A82;--text-faint:#B5B5AD;
+  --accent:#003594;--accent-light:#1B4FA0;--accent-bg:rgba(0,53,148,0.06);--accent-border:rgba(0,53,148,0.16);
+  --gold:#CFB53B;--gold-bg:rgba(207,181,59,0.08);--gold-border:rgba(207,181,59,0.22);
+  --green:#2D6A4F;--green-bg:rgba(45,106,79,0.06);--green-border:rgba(45,106,79,0.16);
+  --plum:#7C3AED;--plum-bg:rgba(124,58,237,0.06);--plum-border:rgba(124,58,237,0.15);
+  --rust:#C2410C;--rust-bg:rgba(194,65,12,0.06);--rust-border:rgba(194,65,12,0.15);
+  --serif:'Newsreader',Georgia,serif;--sans:'Outfit',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:8px;--radius-lg:14px;--shadow-sm:0 1px 3px rgba(0,0,0,0.04);--shadow-md:0 4px 16px rgba(0,0,0,0.06);--max-w:760px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+.pf-root{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;}
+
+/* ═══ ONBOARDING ═══ */
+.pf-onboard{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.25rem;text-align:center;}
+.pf-onboard.hidden{display:none;}
+.pf-ob-logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.1rem;color:var(--text-dim);margin-bottom:2.5rem;}
+.pf-ob-logo-mark{width:28px;height:28px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:700;font-family:var(--mono);}
+.pf-ob-step{font-family:var(--mono);font-size:.68rem;color:var(--text-faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;}
+.pf-ob-heading{font-family:var(--serif);font-size:1.65rem;font-weight:500;line-height:1.25;max-width:460px;margin-bottom:.5rem;}
+@media(min-width:600px){.pf-ob-heading{font-size:2rem;}}
+.pf-ob-sub{font-size:.92rem;color:var(--text-dim);max-width:400px;margin-bottom:2rem;line-height:1.5;}
+.pf-ob-select-wrap{width:100%;max-width:380px;margin-bottom:1.5rem;}
+.pf-ob-select{width:100%;padding:12px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);font-family:var(--sans);font-size:1rem;color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A82' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;transition:border-color .2s;}
+.pf-ob-select:focus{outline:none;border-color:var(--accent);}
+.pf-ob-year{width:100%;max-width:220px;padding:12px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);font-family:var(--mono);font-size:1.1rem;color:var(--text);text-align:center;transition:border-color .2s;margin-bottom:1.5rem;}
+.pf-ob-year:focus{outline:none;border-color:var(--accent);}
+.pf-interest-grid{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:460px;margin-bottom:1.75rem;text-align:left;}
+@media(min-width:480px){.pf-interest-grid{grid-template-columns:1fr 1fr;}}
+.pf-interest-card{padding:14px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;transition:all .2s;}
+.pf-interest-card:hover{border-color:var(--border-focus);}
+.pf-interest-card.selected{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 0 3px rgba(0,53,148,.08);}
+.pf-interest-card .icon{font-size:1.2rem;margin-bottom:4px;}
+.pf-interest-card .name{font-weight:600;font-size:.88rem;line-height:1.3;margin-bottom:2px;}
+.pf-interest-card .desc{font-size:.74rem;color:var(--text-dim);line-height:1.4;}
+.pf-interest-card.selected .name{color:var(--accent);}
+.pf-ob-btn{padding:12px 32px;background:var(--accent);border:none;border-radius:99px;color:#fff;font-family:var(--sans);font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;min-width:180px;}
+.pf-ob-btn:hover{background:var(--accent-light);}
+.pf-ob-btn:disabled{opacity:.35;cursor:not-allowed;}
+.pf-ob-btn-row{display:flex;gap:10px;align-items:center;}
+.pf-ob-back{padding:10px 20px;background:transparent;border:1px solid var(--border);border-radius:99px;color:var(--text-dim);font-family:var(--sans);font-size:.85rem;cursor:pointer;transition:all .2s;}
+.pf-ob-back:hover{background:var(--surface-alt);color:var(--text-mid);}
+.pf-ob-dots{display:flex;gap:8px;margin-top:2.5rem;}
+.pf-ob-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .3s;}
+.pf-ob-dot.active{background:var(--accent);width:20px;border-radius:99px;}
+.pf-ob-dot.done{background:var(--green);}
+
+/* ═══ MAIN APP ═══ */
+.pf-app{display:none;}
+.pf-app.active{display:block;}
+.pf-header{position:sticky;top:0;z-index:50;background:rgba(250,250,248,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.pf-header-inner{max-width:var(--max-w);margin:0 auto;padding:0 1.25rem;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.pf-logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.05rem;font-weight:500;}
+.pf-logo-mark{width:24px;height:24px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:700;font-family:var(--mono);}
+.pf-stats{display:flex;align-items:center;gap:10px;}
+.pf-stat{display:flex;align-items:center;gap:4px;font-size:.74rem;font-weight:500;color:var(--text-dim);}
+.pf-stat .val{font-family:var(--mono);font-size:.72rem;}
+.pf-stat.xp .val{color:var(--accent);}
+.pf-stat.lvl .val{color:var(--gold);}
+.pf-xp-track{width:48px;height:4px;background:var(--border);border-radius:99px;overflow:hidden;}
+.pf-xp-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .5s;}
+.pf-container{max-width:var(--max-w);margin:0 auto;padding:1.25rem 1.25rem 5rem;}
+
+/* Path banner */
+.pf-path-banner{padding:1rem 1.15rem;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--radius-lg);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;}
+.pf-path-banner .icon{font-size:1.3rem;}
+.pf-path-banner .info{flex:1;}
+.pf-path-banner .label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);opacity:.7;}
+.pf-path-banner .name{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--accent);}
+.pf-path-reset{padding:5px 12px;background:transparent;border:1px solid var(--accent-border);border-radius:99px;font-family:var(--sans);font-size:.68rem;color:var(--accent);cursor:pointer;transition:all .2s;flex-shrink:0;}
+.pf-path-reset:hover{background:var(--accent);color:#fff;}
+
+/* ═══ BLS DATA PANEL ═══ */
+.pf-bls{margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.pf-bls-header{padding:.75rem 1rem;background:var(--surface-alt);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.pf-bls-header h3{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);}
+.pf-bls-header .src{font-size:.6rem;color:var(--text-faint);font-family:var(--mono);}
+.pf-bls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;}
+.pf-bls-item{padding:.85rem 1rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.pf-bls-item:last-child{border-right:none;}
+.pf-bls-label{font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px;}
+.pf-bls-val{font-family:var(--mono);font-size:1rem;font-weight:500;color:var(--text);}
+.pf-bls-val.green{color:var(--green);}
+.pf-bls-val.accent{color:var(--accent);}
+.pf-bls-sub{font-size:.62rem;color:var(--text-faint);margin-top:1px;}
+.pf-bls-roles{padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--border);}
+.pf-bls-roles .lbl{font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);width:100%;margin-bottom:2px;}
+.pf-bls-role{padding:3px 8px;background:var(--surface-alt);border:1px solid var(--border);border-radius:5px;font-size:.66rem;color:var(--text-mid);}
+
+/* ═══ TILE PICKER (drag-and-drop style) ═══ */
+.pf-picker{margin-bottom:1.5rem;}
+.pf-picker-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;}
+.pf-picker-header h3{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);}
+.pf-picker-tabs{display:flex;gap:4px;}
+.pf-picker-tab{padding:4px 10px;border:1px solid var(--border);border-radius:99px;font-size:.66rem;font-weight:500;color:var(--text-dim);background:transparent;cursor:pointer;transition:all .15s;font-family:var(--sans);}
+.pf-picker-tab:hover{background:var(--surface);color:var(--text-mid);}
+.pf-picker-tab.on{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent);}
+.pf-tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+@media(max-width:500px){.pf-tile-grid{grid-template-columns:1fr;}}
+
+.pf-tile{padding:.7rem .85rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all .2s;position:relative;user-select:none;-webkit-user-select:none;}
+.pf-tile:hover{border-color:var(--border-focus);box-shadow:var(--shadow-sm);}
+.pf-tile:active{transform:scale(.98);box-shadow:var(--shadow-md);}
+.pf-tile.added{border-color:var(--green-border);background:var(--green-bg);pointer-events:none;}
+.pf-tile .badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;}
+.pf-tile .badge.education{background:var(--accent-bg);color:var(--accent);}
+.pf-tile .badge.career{background:var(--green-bg);color:var(--green);}
+.pf-tile .badge.skill{background:var(--plum-bg);color:var(--plum);}
+.pf-tile .badge.certification{background:var(--gold-bg);color:var(--gold);}
+.pf-tile .badge.course{background:var(--rust-bg);color:var(--rust);}
+.pf-tile .tile-title{font-family:var(--serif);font-size:.85rem;font-weight:500;line-height:1.25;margin-bottom:2px;}
+.pf-tile .tile-meta{font-size:.65rem;color:var(--text-dim);line-height:1.3;}
+.pf-tile .tile-skills{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.pf-tile .tile-sk{padding:1px 5px;background:var(--surface-alt);border-radius:3px;font-size:.58rem;color:var(--text-dim);}
+.pf-tile .tile-add{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;border:none;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s;line-height:1;}
+.pf-tile:hover .tile-add{opacity:1;}
+@media(hover:none){.pf-tile .tile-add{opacity:1;}}
+.pf-tile.added .tile-add{background:var(--green);opacity:1;}
+.pf-tile .tile-xp{font-family:var(--mono);font-size:.6rem;color:var(--accent);margin-top:3px;}
+
+/* ═══ TIMELINE ═══ */
+.pf-tl-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;margin-top:.5rem;}
+.pf-tl-header h3{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);}
+.pf-timeline{position:relative;padding-left:26px;min-height:60px;}
+.pf-timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1.5px;background:linear-gradient(to bottom,var(--accent),var(--border-focus),var(--border));}
+.pf-year{position:relative;margin:1.25rem 0 .5rem;}
+.pf-year:first-child{margin-top:0;}
+.pf-year::before{content:'';position:absolute;left:-24px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:var(--bg);border:2px solid var(--accent);border-radius:50%;}
+.pf-year-label{font-family:var(--mono);font-size:.68rem;font-weight:500;color:var(--accent);padding:2px 9px;background:var(--accent-bg);border-radius:99px;display:inline-block;}
+.pf-entry{position:relative;margin-bottom:8px;animation:pfIn .3s ease-out both;}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.pf-entry::before{content:'';position:absolute;left:-23px;top:16px;width:5px;height:5px;border-radius:50%;}
+.pf-entry[data-t="foundation"]::before{background:var(--accent);}
+.pf-entry[data-t="education"]::before{background:var(--accent);}
+.pf-entry[data-t="career"]::before{background:var(--green);}
+.pf-entry[data-t="skill"]::before{background:var(--plum);}
+.pf-entry[data-t="certification"]::before{background:var(--gold);}
+.pf-entry[data-t="course"]::before{background:var(--rust);}
+.pf-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s;}
+.pf-card:hover{border-color:var(--border-focus);box-shadow:var(--shadow-sm);}
+.pf-card.foundation{border-color:var(--accent-border);background:linear-gradient(135deg,var(--accent-bg),var(--surface));}
+.pf-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+.pf-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.pf-badge.foundation,.pf-badge.education{background:var(--accent-bg);color:var(--accent);}
+.pf-badge.career{background:var(--green-bg);color:var(--green);}
+.pf-badge.skill{background:var(--plum-bg);color:var(--plum);}
+.pf-badge.certification{background:var(--gold-bg);color:var(--gold);}
+.pf-badge.course{background:var(--rust-bg);color:var(--rust);}
+.pf-actions{display:flex;gap:2px;opacity:0;transition:opacity .15s;}
+.pf-card:hover .pf-actions{opacity:1;}
+@media(hover:none){.pf-actions{opacity:1;}}
+.pf-card.foundation .pf-actions{display:none;}
+.pf-act-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;border-radius:5px;font-size:11px;color:var(--text-dim);cursor:pointer;transition:all .15s;}
+.pf-act-btn:hover{background:var(--surface-alt);color:var(--text);}
+.pf-act-btn.del:hover{color:#DC2626;}
+.pf-title{font-family:var(--serif);font-size:.92rem;font-weight:500;line-height:1.3;margin-top:4px;}
+.pf-dates{font-family:var(--mono);font-size:.62rem;color:var(--text-faint);margin-top:2px;}
+.pf-desc{font-size:.78rem;color:var(--text-mid);line-height:1.5;margin-top:5px;}
+.pf-skills{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;}
+.pf-skill{padding:2px 7px;background:var(--surface-alt);border:1px solid var(--border);border-radius:5px;font-size:.64rem;font-weight:500;color:var(--text-mid);}
+.pf-xp-tag{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-family:var(--mono);font-size:.62rem;font-weight:500;color:var(--accent);}
+.pf-empty{text-align:center;padding:2.5rem 1.5rem;color:var(--text-dim);}
+.pf-empty .icon{font-size:1.6rem;margin-bottom:.5rem;opacity:.5;}
+.pf-empty h3{font-family:var(--serif);font-size:1rem;color:var(--text-mid);font-weight:500;margin-bottom:.25rem;}
+.pf-empty p{font-size:.8rem;max-width:300px;margin:0 auto;}
+
+/* ═══ Pitt Programs ═══ */
+.pf-programs{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+.pf-programs-title{font-family:var(--serif);font-size:1.05rem;font-weight:500;margin-bottom:.2rem;}
+.pf-programs-sub{font-size:.78rem;color:var(--text-dim);margin-bottom:.75rem;}
+.pf-prog-scroll{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px;scroll-snap-type:x mandatory;}
+.pf-prog-scroll::-webkit-scrollbar{display:none;}
+.pf-prog{flex:0 0 240px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem;transition:all .2s;}
+.pf-prog:hover{border-color:var(--border-focus);box-shadow:var(--shadow-sm);}
+.pf-prog-school{font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:3px;opacity:.7;}
+.pf-prog-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:.56rem;font-weight:600;text-transform:uppercase;margin-bottom:5px;}
+.pf-prog-badge.degree{background:var(--accent-bg);color:var(--accent);}
+.pf-prog-badge.cert{background:var(--gold-bg);color:var(--gold);}
+.pf-prog-name{font-family:var(--serif);font-size:.84rem;font-weight:500;line-height:1.3;margin-bottom:3px;}
+.pf-prog-meta{font-size:.64rem;color:var(--text-faint);margin-bottom:5px;}
+.pf-prog-skills{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px;}
+.pf-prog-sk{padding:1px 5px;background:var(--surface-alt);border-radius:4px;font-size:.58rem;color:var(--text-dim);}
+.pf-prog-add{width:100%;padding:6px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;color:var(--accent);font-family:var(--sans);font-size:.7rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.pf-prog-add:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* Achievements */
+.pf-achievements{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);}
+.pf-ach-title{font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:.5rem;}
+.pf-ach-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.pf-ach{display:flex;align-items:center;gap:4px;padding:4px 8px;background:var(--surface);border:1px solid var(--border);border-radius:7px;font-size:.68rem;color:var(--text-dim);}
+.pf-ach.earned{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);}
+.pf-ach.locked{opacity:.4;}
+
+/* Toast */
+.pf-toast{position:fixed;top:62px;left:50%;transform:translateX(-50%) translateY(-120%);padding:7px 18px;background:var(--surface);border:1px solid var(--accent-border);border-radius:99px;font-family:var(--mono);font-size:.78rem;font-weight:500;color:var(--accent);box-shadow:var(--shadow-md);z-index:300;transition:transform .4s cubic-bezier(.22,1,.36,1);white-space:nowrap;}
+.pf-toast.show{transform:translateX(-50%) translateY(0);}
+.pf-toast.lvlup{border-color:var(--gold-border);color:var(--gold);font-family:var(--sans);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="pf-root">
+<div class="pf-toast" id="pfToast"></div>
+
+<!-- ═══ ONBOARDING 1 ═══ -->
+<div class="pf-onboard" id="ob1">
+  <div class="pf-ob-logo"><div class="pf-ob-logo-mark">P</div> PathForge</div>
+  <div class="pf-ob-step">Step 1 of 3</div>
+  <h1 class="pf-ob-heading">Let's start at the beginning</h1>
+  <p class="pf-ob-sub">Every career path begins with a foundation. Tell us about yours.</p>
+  <div class="pf-ob-select-wrap">
+    <select class="pf-ob-select" id="obDiploma">
+      <option value="" disabled selected>How did you complete secondary education?</option>
+      <option value="High School Diploma">High School Diploma</option>
+      <option value="GED">GED (General Educational Development)</option>
+    </select>
+  </div>
+  <label style="font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:6px;display:block;">Year Completed</label>
+  <input type="number" class="pf-ob-year" id="obYear" placeholder="e.g. 2018" min="1960" max="2030">
+  <button class="pf-ob-btn" id="obBtn1" disabled onclick="PF.obNext(1)">Continue</button>
+  <div class="pf-ob-dots"><div class="pf-ob-dot active"></div><div class="pf-ob-dot"></div><div class="pf-ob-dot"></div></div>
+</div>
+
+<!-- ═══ ONBOARDING 2 ═══ -->
+<div class="pf-onboard hidden" id="ob2">
+  <div class="pf-ob-logo"><div class="pf-ob-logo-mark">P</div> PathForge</div>
+  <div class="pf-ob-step">Step 2 of 3</div>
+  <h1 class="pf-ob-heading">What career path interests you?</h1>
+  <p class="pf-ob-sub">We'll match you with University of Pittsburgh programs, career milestones, and real labor market data.</p>
+  <div class="pf-interest-grid" id="obInterests"></div>
+  <div class="pf-ob-btn-row">
+    <button class="pf-ob-back" onclick="PF.obBack(2)">Back</button>
+    <button class="pf-ob-btn" id="obBtn2" disabled onclick="PF.obNext(2)">Continue</button>
+  </div>
+  <div class="pf-ob-dots"><div class="pf-ob-dot done"></div><div class="pf-ob-dot active"></div><div class="pf-ob-dot"></div></div>
+</div>
+
+<!-- ═══ ONBOARDING 3 ═══ -->
+<div class="pf-onboard hidden" id="ob3">
+  <div class="pf-ob-logo"><div class="pf-ob-logo-mark">P</div> PathForge</div>
+  <div class="pf-ob-step">Step 3 of 3</div>
+  <h1 class="pf-ob-heading">Your path is ready</h1>
+  <p class="pf-ob-sub">Tap tiles to add career milestones, skills, and education to your timeline.</p>
+  <div style="margin-bottom:2rem;padding:1rem 1.25rem;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--radius-lg);max-width:380px;text-align:left;">
+    <div style="font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);opacity:.7;margin-bottom:2px;">Your Starting Point</div>
+    <div id="ob3Foundation" style="font-family:var(--serif);font-size:1rem;color:var(--accent);"></div>
+    <div id="ob3Path" style="font-size:.82rem;color:var(--text-mid);margin-top:4px;"></div>
+  </div>
+  <div class="pf-ob-btn-row">
+    <button class="pf-ob-back" onclick="PF.obBack(3)">Back</button>
+    <button class="pf-ob-btn" onclick="PF.obFinish()">Build My Timeline →</button>
+  </div>
+  <div class="pf-ob-dots"><div class="pf-ob-dot done"></div><div class="pf-ob-dot done"></div><div class="pf-ob-dot active"></div></div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div class="pf-app" id="pfApp">
+  <header class="pf-header"><div class="pf-header-inner">
+    <div class="pf-logo"><div class="pf-logo-mark">P</div> PathForge</div>
+    <div class="pf-stats">
+      <div class="pf-stat xp"><span class="val" id="sXP">0</span> XP <div class="pf-xp-track"><div class="pf-xp-fill" id="sBar" style="width:0%"></div></div></div>
+      <div class="pf-stat lvl"><span id="sIcon">🌱</span> <span class="val" id="sLvl">Beginner</span></div>
+    </div>
+  </div></header>
+
+  <div class="pf-container">
+    <!-- Banner -->
+    <div class="pf-path-banner"><div class="icon" id="bannerIcon">🎯</div><div class="info"><div class="label">Career Path</div><div class="name" id="bannerName">—</div></div><button class="pf-path-reset" onclick="PF.reset()">Change</button></div>
+
+    <!-- BLS Data -->
+    <div class="pf-bls" id="pfBLS"></div>
+
+    <!-- Tile Picker -->
+    <div class="pf-picker">
+      <div class="pf-picker-header">
+        <h3>Add to Your Timeline</h3>
+        <div class="pf-picker-tabs" id="pickerTabs"></div>
+      </div>
+      <div class="pf-tile-grid" id="pfTiles"></div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="pf-tl-header"><h3>Your Timeline</h3></div>
+    <div class="pf-timeline" id="pfTimeline"></div>
+
+    <!-- Achievements -->
+    <div class="pf-achievements"><div class="pf-ach-title">Achievements</div><div class="pf-ach-grid" id="pfAch"></div></div>
+
+    <!-- Pitt Programs -->
+    <div class="pf-programs" id="pfPrograms">
+      <div class="pf-programs-title">Recommended Pitt Online Programs</div>
+      <div class="pf-programs-sub" id="progSub"></div>
+      <div class="pf-prog-scroll" id="pfProgScroll"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const PF=(()=>{
+
+/* ═══ CAREER PATHS ═══ */
+const PATHS=[
+  {id:'health',name:'Healthcare & Rehabilitation',icon:'🏥',desc:'Nursing, therapy, health informatics'},
+  {id:'business',name:'Business & Leadership',icon:'📊',desc:'MBA, management, strategy, finance'},
+  {id:'data',name:'Data Science & Technology',icon:'💻',desc:'Analytics, AI, information science'},
+  {id:'education',name:'Education & Teaching',icon:'📖',desc:'Curriculum, instruction, K–12 leadership'},
+  {id:'engineering',name:'Engineering',icon:'⚙️',desc:'Civil, nuclear, electric power'},
+  {id:'law',name:'Law & Compliance',icon:'⚖️',desc:'Legal studies, corporate compliance'},
+  {id:'social',name:'Social Work & Public Policy',icon:'🤝',desc:'MSW, public policy, gerontology'},
+  {id:'pharmacy',name:'Pharmacy & Life Sciences',icon:'💊',desc:'PharmacoAnalytics, outcomes research'},
+];
+
+/* ═══ BLS DATA (May 2024 OEWS) ═══ */
+const BLS={
+  health:{
+    median:'$98,430',growth:'+6%',period:'2024–34',openings:'193,100/yr',
+    title:'Registered Nurses',note:'Nurse practitioners: $129,480',
+    roles:['Registered Nurse','Nurse Practitioner','Health Informatics Specialist','PA','OT/PT','Health Services Manager']
+  },
+  business:{
+    median:'$116,880',growth:'+6%',period:'2024–34',openings:'368,000/yr',
+    title:'Management Occupations',note:'General & operations managers',
+    roles:['Operations Manager','Marketing Director','Financial Analyst','Project Manager','Business Analyst','Consultant']
+  },
+  data:{
+    median:'$112,590',growth:'+34%',period:'2024–34',openings:'23,400/yr',
+    title:'Data Scientists',note:'Top 10%: $194,410+',
+    roles:['Data Scientist','Data Analyst','ML Engineer','BI Analyst','Data Engineer','AI Specialist']
+  },
+  education:{
+    median:'$65,900',growth:'+2%',period:'2024–34',openings:'375,800/yr',
+    title:'Education & Instruction',note:'Admin roles: $102,410 median',
+    roles:['K-12 Teacher','Curriculum Director','Instructional Designer','School Principal','Education Admin','Ed Tech Specialist']
+  },
+  engineering:{
+    median:'$101,340',growth:'+4%',period:'2024–34',openings:'176,800/yr',
+    title:'Engineers (All Disciplines)',note:'Civil engineers: $95,890',
+    roles:['Civil Engineer','Project Engineer','Nuclear Engineer','Construction Manager','Power Systems Engineer','Design Engineer']
+  },
+  law:{
+    median:'$182,760',growth:'+5%',period:'2024–34',openings:'39,000/yr',
+    title:'Lawyers',note:'Compliance officers: $75,670',
+    roles:['Compliance Officer','Paralegal','Corporate Counsel','HR Compliance Specialist','Legal Analyst','Contract Manager']
+  },
+  social:{
+    median:'$58,380',growth:'+6%',period:'2024–34',openings:'44,700/yr',
+    title:'Social Workers',note:'Healthcare SW: $62,940',
+    roles:['Clinical Social Worker','Case Manager','Policy Analyst','Community Organizer','School Social Worker','Gerontologist']
+  },
+  pharmacy:{
+    median:'$136,030',growth:'+2%',period:'2024–34',openings:'13,600/yr',
+    title:'Pharmacists',note:'PharmacoAnalytics emerging field',
+    roles:['Pharmacist','Pharma Analyst','Drug Safety Specialist','Clinical Researcher','Biostatistician','Outcomes Researcher']
+  }
+};
+
+/* ═══ PRESET TILES PER PATH ═══ */
+const TILES={
+  health:{
+    career:[
+      {title:'Entry-Level Clinical Role',desc:'CNA, Medical Assistant, EMT',sk:['Patient Care','Clinical Skills','HIPAA'],xp:150},
+      {title:'Registered Nurse',desc:'Licensed RN with BSN',sk:['Nursing','Assessment','Care Plans'],xp:250},
+      {title:'Nurse Practitioner / PA',desc:'Advanced practice provider',sk:['Diagnosis','Prescribing','Specialization'],xp:350},
+      {title:'Health Services Manager',desc:'Department or practice leadership',sk:['Operations','Budgeting','Staff Management'],xp:300},
+    ],
+    education:[
+      {title:"Bachelor's in Nursing or Health Science",deg:"Bachelor's",sk:['Anatomy','Pharmacology','Research'],xp:300},
+      {title:"Master's in Health Informatics",deg:"Master's",sk:['Health IT','Data Analytics','Informatics'],xp:400},
+      {title:'DNP — Executive Leadership',deg:'Doctorate',sk:['Health Systems','Executive Leadership','Evidence-Based Practice'],xp:500},
+    ],
+    skill:[
+      {title:'Electronic Health Records (EHR)',sk:['Epic','Cerner','Health IT'],xp:100},
+      {title:'Health Data Analytics',sk:['Clinical Data','Population Health','Reporting'],xp:100},
+      {title:'Telehealth & Digital Health',sk:['Virtual Care','Remote Monitoring','Digital Tools'],xp:100},
+    ],
+    course:[
+      {title:'BLS / ACLS Certification',sk:['Life Support','Emergency Response'],xp:120},
+      {title:'Health Data Analytics Certificate',sk:['Analytics','Health Data','Informatics'],xp:150},
+      {title:'Infection Control Training',sk:['Infection Prevention','Safety Protocols'],xp:80},
+    ]
+  },
+  business:{
+    career:[
+      {title:'Entry-Level Analyst or Coordinator',desc:'Marketing, finance, or operations support',sk:['Analysis','Communication','Excel'],xp:150},
+      {title:'Manager',desc:'Team or department leadership',sk:['Team Leadership','Strategy','Budgeting'],xp:250},
+      {title:'Director / Senior Manager',desc:'Cross-functional leadership',sk:['P&L Ownership','Stakeholder Mgmt','Strategy'],xp:350},
+      {title:'VP or Executive',desc:'C-suite or VP-level leadership',sk:['Executive Strategy','Board Relations','Vision'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in Business",deg:"Bachelor's",sk:['Accounting','Marketing','Economics'],xp:300},
+      {title:'MBA',deg:"Master's",sk:['Leadership','Finance','Strategy','Operations'],xp:400},
+      {title:'Master of Public Policy & Management',deg:"Master's",sk:['Public Policy','Governance','Data Analysis'],xp:400},
+    ],
+    skill:[
+      {title:'Data-Driven Decision Making',sk:['Analytics','KPIs','Dashboards'],xp:100},
+      {title:'Project Management',sk:['Agile','Scrum','Risk Assessment'],xp:100},
+      {title:'Digital Marketing & CRM',sk:['SEO','Marketing Automation','Salesforce'],xp:100},
+    ],
+    course:[
+      {title:'PMP Certification',sk:['Project Management','Agile','Risk'],xp:200},
+      {title:'Corporate Compliance Certificate',sk:['Compliance','Ethics','Governance'],xp:150},
+      {title:'Six Sigma / Lean',sk:['Process Improvement','Quality','Efficiency'],xp:120},
+    ]
+  },
+  data:{
+    career:[
+      {title:'Junior Data Analyst',desc:'Entry-level reporting and analysis',sk:['SQL','Excel','Reporting'],xp:150},
+      {title:'Data Analyst / BI Analyst',desc:'Mid-level analytics role',sk:['Tableau','Python','Data Modeling'],xp:250},
+      {title:'Data Scientist',desc:'ML, predictive modeling, AI',sk:['Machine Learning','Statistics','Python'],xp:350},
+      {title:'Senior / Lead Data Scientist',desc:'Architecture & strategy',sk:['ML Ops','Team Leadership','AI Strategy'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in CS, Math, or Info Science",deg:"Bachelor's",sk:['Programming','Statistics','Algorithms'],xp:300},
+      {title:'Master of Data Science',deg:"Master's",sk:['ML','LLMs','Data Viz','Statistical Modeling'],xp:400},
+      {title:'MLIS — Library & Information Science',deg:"Master's",sk:['Information Architecture','Data Curation','UX Research'],xp:400},
+    ],
+    skill:[
+      {title:'Python & SQL',sk:['Python','SQL','Pandas','Data Wrangling'],xp:100},
+      {title:'Machine Learning & AI',sk:['Scikit-learn','TensorFlow','NLP','LLMs'],xp:120},
+      {title:'Data Visualization',sk:['Tableau','Power BI','D3.js','Storytelling'],xp:100},
+    ],
+    course:[
+      {title:'Applied Data-Driven Methods Certificate',sk:['Data Methods','Analytics','Statistics'],xp:150},
+      {title:'Google Data Analytics Certificate',sk:['SQL','R','Tableau','Data Cleaning'],xp:120},
+      {title:'AWS / Cloud Certification',sk:['Cloud Computing','AWS','Data Pipelines'],xp:150},
+    ]
+  },
+  education:{
+    career:[
+      {title:'Teaching Assistant / Tutor',desc:'Entry-level classroom support',sk:['Mentoring','Communication','Patience'],xp:100},
+      {title:'K-12 Teacher',desc:'Licensed classroom educator',sk:['Lesson Planning','Assessment','Classroom Mgmt'],xp:200},
+      {title:'Curriculum Coordinator / Coach',desc:'Instructional leadership role',sk:['Curriculum Design','Coaching','PD Facilitation'],xp:300},
+      {title:'School Principal / Administrator',desc:'Building-level leadership',sk:['School Leadership','Budgeting','Community Relations'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in Education",deg:"Bachelor's",sk:['Pedagogy','Child Development','Lesson Design'],xp:300},
+      {title:'MEd in Curriculum & Instruction',deg:"Master's",sk:['Curriculum Design','Pedagogy','Ed Research'],xp:400},
+      {title:'Doctor of Education (EdD)',deg:'Doctorate',sk:['Educational Leadership','Research','Policy'],xp:500},
+    ],
+    skill:[
+      {title:'Instructional Technology',sk:['LMS','EdTech Tools','Canvas','Google Classroom'],xp:100},
+      {title:'Assessment & Data Literacy',sk:['Formative Assessment','Data Analysis','Student Outcomes'],xp:100},
+      {title:'Inclusive & Differentiated Instruction',sk:['UDL','Special Education','Differentiation'],xp:100},
+    ],
+    course:[
+      {title:'Instructional Design & Technology Certificate',sk:['Instructional Design','EdTech','Digital Learning'],xp:150},
+      {title:'K-12 Principal Certification',sk:['School Leadership','Administration','K-12'],xp:200},
+      {title:'STEAM Education Certificate',sk:['STEAM','Interdisciplinary Teaching','Innovation'],xp:120},
+    ]
+  },
+  engineering:{
+    career:[
+      {title:'Engineering Intern / Co-op',desc:'Entry-level field experience',sk:['CAD','Technical Writing','Problem Solving'],xp:100},
+      {title:'Junior Engineer',desc:'Licensed entry-level engineer',sk:['Design','Analysis','Project Support'],xp:200},
+      {title:'Project Engineer / Manager',desc:'Leading engineering projects',sk:['Project Management','Budgeting','Scheduling'],xp:300},
+      {title:'Senior / Principal Engineer',desc:'Technical authority & strategy',sk:['Systems Design','Mentoring','Innovation'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in Engineering",deg:"Bachelor's",sk:['Calculus','Physics','Engineering Design'],xp:300},
+      {title:'MS in Civil Engineering (Construction)',deg:"Master's",sk:['Structural Design','Construction Mgmt','Analysis'],xp:400},
+      {title:'MS in Nuclear Engineering',deg:"Master's",sk:['Nuclear Systems','Reactor Design','Safety'],xp:400},
+    ],
+    skill:[
+      {title:'CAD & BIM Software',sk:['AutoCAD','Revit','BIM','3D Modeling'],xp:100},
+      {title:'FE / PE Exam Prep',sk:['FE Exam','PE License','Engineering Ethics'],xp:120},
+      {title:'Sustainability & Green Building',sk:['LEED','Sustainability','Energy Efficiency'],xp:100},
+    ],
+    course:[
+      {title:'Construction Management Certificate',sk:['Construction Mgmt','Cost Estimation','Planning'],xp:150},
+      {title:'Electric Power Engineering Certificate',sk:['Power Systems','Grid Design','Electrical'],xp:150},
+      {title:'OSHA Safety Certification',sk:['Workplace Safety','OSHA','Risk Assessment'],xp:100},
+    ]
+  },
+  law:{
+    career:[
+      {title:'Legal Assistant / Paralegal',desc:'Entry-level legal support',sk:['Legal Research','Document Review','Filing'],xp:150},
+      {title:'Compliance Analyst',desc:'Regulatory compliance role',sk:['Compliance','Auditing','Risk Assessment'],xp:200},
+      {title:'Compliance Manager / Counsel',desc:'Senior compliance or legal role',sk:['Legal Strategy','Governance','Team Leadership'],xp:350},
+      {title:'Chief Compliance Officer / GC',desc:'Executive legal leadership',sk:['Enterprise Risk','Board Relations','Strategy'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in Pre-Law, Political Science, or Business",deg:"Bachelor's",sk:['Critical Thinking','Writing','Analysis'],xp:300},
+      {title:'Master of Studies in Law (MSL)',deg:"Master's",sk:['Legal Analysis','Compliance','Regulation'],xp:400},
+    ],
+    skill:[
+      {title:'Contract Management',sk:['Contract Drafting','Negotiation','Legal Review'],xp:100},
+      {title:'Regulatory Compliance (HIPAA, SOX)',sk:['HIPAA','SOX','Audit','Frameworks'],xp:120},
+      {title:'Legal Technology',sk:['E-Discovery','Legal Tech','Case Management'],xp:100},
+    ],
+    course:[
+      {title:'Corporate Compliance Certificate',sk:['Corporate Compliance','Ethics','Governance'],xp:150},
+      {title:'Health Care Compliance Certificate',sk:['Healthcare Law','HIPAA','Regulatory'],xp:150},
+      {title:'Human Resource Law Certificate',sk:['Employment Law','HR Compliance','Labor'],xp:150},
+    ]
+  },
+  social:{
+    career:[
+      {title:'Case Worker / Intake Specialist',desc:'Direct service entry role',sk:['Interviewing','Case Documentation','Empathy'],xp:150},
+      {title:'Licensed Social Worker (LSW)',desc:'Post-degree practice',sk:['Case Management','Assessment','Referrals'],xp:250},
+      {title:'Clinical Social Worker (LCSW)',desc:'Licensed clinical practice',sk:['Therapy','Crisis Intervention','Diagnosis'],xp:350},
+      {title:'Program Director / Policy Analyst',desc:'Leadership or policy role',sk:['Program Evaluation','Grant Writing','Policy Analysis'],xp:350},
+    ],
+    education:[
+      {title:"Bachelor's in Social Work or Psychology",deg:"Bachelor's",sk:['Human Behavior','Ethics','Research Methods'],xp:300},
+      {title:'Master of Social Work (MSW)',deg:"Master's",sk:['Clinical Practice','Community Practice','Social Justice'],xp:400},
+      {title:'Master of Public Policy & Management',deg:"Master's",sk:['Public Policy','Governance','Data Analysis'],xp:400},
+    ],
+    skill:[
+      {title:'Trauma-Informed Care',sk:['Trauma Response','Cultural Competence','De-escalation'],xp:100},
+      {title:'Grant Writing & Fundraising',sk:['Grant Writing','Budgeting','Nonprofit Mgmt'],xp:100},
+      {title:'Community Needs Assessment',sk:['Data Collection','Stakeholder Engagement','Reporting'],xp:100},
+    ],
+    course:[
+      {title:'Gerontology Certificate',sk:['Aging Studies','Gerontology','Elder Care'],xp:150},
+      {title:'Motivational Interviewing Training',sk:['MI Techniques','Counseling','Engagement'],xp:100},
+      {title:'Mental Health First Aid',sk:['Crisis Recognition','Support Skills','Mental Health'],xp:80},
+    ]
+  },
+  pharmacy:{
+    career:[
+      {title:'Pharmacy Technician',desc:'Entry-level dispensing support',sk:['Dispensing','Inventory','Patient Safety'],xp:150},
+      {title:'Pharmacist',desc:'Licensed PharmD practice',sk:['Drug Interactions','Patient Counseling','Compounding'],xp:300},
+      {title:'Clinical Research Associate',desc:'Trial coordination and oversight',sk:['GCP','Data Collection','Protocol Mgmt'],xp:300},
+      {title:'Pharmaceutical Analyst / Director',desc:'Senior analytical or leadership role',sk:['Drug Safety','Outcomes Research','Strategy'],xp:400},
+    ],
+    education:[
+      {title:"Bachelor's in Biology, Chemistry, or Pre-Pharmacy",deg:"Bachelor's",sk:['Organic Chemistry','Biology','Pharmacology Basics'],xp:300},
+      {title:'MS in PharmacoAnalytics',deg:"Master's",sk:['Pharmaceutical Analytics','Biostatistics','Drug Safety'],xp:400},
+    ],
+    skill:[
+      {title:'Biostatistics & SAS',sk:['SAS','R','Biostatistics','Clinical Trials'],xp:120},
+      {title:'Regulatory & FDA Compliance',sk:['FDA Regulations','GMP','Drug Approval'],xp:100},
+      {title:'Pharmacovigilance',sk:['Adverse Events','Signal Detection','Drug Safety'],xp:100},
+    ],
+    course:[
+      {title:'Health Data Analytics Certificate',sk:['Health Data','Outcomes Research','Analytics'],xp:150},
+      {title:'Good Clinical Practice (GCP)',sk:['GCP','Clinical Trials','Ethics'],xp:100},
+      {title:'FDA Regulatory Affairs',sk:['FDA','Submissions','Compliance'],xp:120},
+    ]
+  }
+};
+
+/* ═══ PITT PROGRAMS ═══ */
+const PITT={
+  health:[
+    {name:'BS in Health Informatics',school:'SHRS',type:'degree',format:'Online',dur:'Degree completion',sk:['Health IT','AI','Data Science']},
+    {name:'MS in Health Informatics',school:'SHRS',type:'degree',format:'Online',dur:'2 years',sk:['Health Data','Informatics','Analytics']},
+    {name:'DNP — Health Systems Executive Leadership',school:'Nursing',type:'degree',format:'Online',dur:'Varies',sk:['Health Systems','Executive Leadership']},
+    {name:'RN-to-BSN',school:'Pitt-Bradford Nursing',type:'degree',format:'Online',dur:'Completion',sk:['Nursing','Patient Care']},
+    {name:'Health Data Analytics Certificate',school:'SHRS',type:'cert',format:'Online',dur:'Certificate',sk:['Health Data','Analytics']},
+    {name:'Adult-Gerontology NP Certificate',school:'Nursing',type:'cert',format:'Online',dur:'Certificate',sk:['Acute Care','Gerontology']},
+  ],
+  business:[
+    {name:'MBA (Part-Time)',school:'Katz Business',type:'degree',format:'Online / Hybrid',dur:'2–3 years',sk:['Leadership','Strategy','Finance']},
+    {name:'Master of Public Policy & Management',school:'Public & Intl Affairs',type:'degree',format:'Online',dur:'2 years',sk:['Public Policy','Management']},
+    {name:'Corporate Compliance Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Compliance','Governance']},
+    {name:'International Business Law Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Intl Business','Legal Frameworks']},
+  ],
+  data:[
+    {name:'Master of Data Science (MDS)',school:'Computing & Information',type:'degree',format:'Online (Coursera)',dur:'30 credits · $15K',sk:['ML','LLMs','Python','Data Viz']},
+    {name:'MLIS — Library & Information Science',school:'Computing & Information',type:'degree',format:'Online',dur:'2 years',sk:['Info Science','Data Curation']},
+    {name:'Applied Data-Driven Methods Certificate',school:'Computing & Information',type:'cert',format:'Online',dur:'Certificate',sk:['Data Methods','Analytics']},
+    {name:'Leadership in Health Informatics Certificate',school:'SHRS',type:'cert',format:'Online',dur:'Certificate',sk:['Health Informatics','IT Strategy']},
+  ],
+  education:[
+    {name:'MEd in Curriculum & Instruction',school:'Education',type:'degree',format:'Online',dur:'Varies',sk:['Curriculum Design','Pedagogy']},
+    {name:'Doctor of Education (EdD)',school:'Education',type:'degree',format:'Hybrid',dur:'76 credits',sk:['Educational Leadership','Research']},
+    {name:'Instructional Design & Technology Certificate',school:'Education',type:'cert',format:'Online',dur:'Certificate',sk:['Instructional Design','EdTech']},
+    {name:'STEAM Education Certificate',school:'Education',type:'cert',format:'Online',dur:'Certificate',sk:['STEAM','Innovation']},
+    {name:'K-12 Principal Certification',school:'Education',type:'cert',format:'Online',dur:'Certificate',sk:['School Leadership','K-12']},
+  ],
+  engineering:[
+    {name:'MS in Civil Engineering (Construction)',school:'Swanson Engineering',type:'degree',format:'Online',dur:'Varies',sk:['Civil','Construction Mgmt']},
+    {name:'MS in Nuclear Engineering',school:'Swanson Engineering',type:'degree',format:'Online',dur:'Varies',sk:['Nuclear','Reactor Systems']},
+    {name:'Construction Management Certificate',school:'Swanson Engineering',type:'cert',format:'Online',dur:'Certificate',sk:['Construction Mgmt','Planning']},
+    {name:'Electric Power Engineering Certificate',school:'Swanson Engineering',type:'cert',format:'Online',dur:'Certificate',sk:['Power Systems','Grid Design']},
+  ],
+  law:[
+    {name:'Master of Studies in Law (MSL)',school:'Law',type:'degree',format:'Online',dur:'Varies',sk:['Legal Analysis','Regulation']},
+    {name:'Corporate Compliance Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Compliance','Ethics']},
+    {name:'Health Care Compliance Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Healthcare Law','HIPAA']},
+    {name:'Human Resource Law Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Employment Law','HR']},
+    {name:'Sports, Entertainment & Arts Law Certificate',school:'Law',type:'cert',format:'Online',dur:'Certificate',sk:['Entertainment Law','IP']},
+  ],
+  social:[
+    {name:'Master of Social Work (MSW)',school:'Social Work',type:'degree',format:'Online',dur:'60 credits',sk:['Social Work','Case Management']},
+    {name:'Master of Public Policy & Management',school:'Public & Intl Affairs',type:'degree',format:'Online',dur:'2 years',sk:['Public Policy','Governance']},
+    {name:'Gerontology Certificate',school:'UCSUR',type:'cert',format:'Online',dur:'Certificate',sk:['Aging Studies','Gerontology']},
+  ],
+  pharmacy:[
+    {name:'MS in PharmacoAnalytics',school:'Pharmacy',type:'degree',format:'Online',dur:'Varies',sk:['Pharma Analytics','Biostatistics']},
+    {name:'Health Data Analytics Certificate',school:'SHRS',type:'cert',format:'Online',dur:'Certificate',sk:['Health Data','Outcomes Research']},
+  ]
+};
+
+/* ═══ GAMIFICATION ═══ */
+const XP_ED={"Doctorate":500,"Professional":450,"Master's":400,"Bachelor's":300,"Associate":200,"Certificate":150,"Non-Degree":100,"MOOC":75,"Bootcamp":200,"Workshop":50};
+const LEVELS=[{n:'Beginner',min:0,i:'🌱'},{n:'Apprentice',min:300,i:'📖'},{n:'Practitioner',min:800,i:'🔧'},{n:'Specialist',min:1500,i:'⚡'},{n:'Expert',min:3000,i:'🏅'},{n:'Authority',min:5000,i:'🎯'},{n:'Thought Leader',min:8000,i:'🌟'},{n:'Trailblazer',min:12000,i:'🚀'},{n:'Luminary',min:18000,i:'🏆'},{n:'Polymath',min:25000,i:'💎'}];
+const ACHS=[
+  {n:'First Step',i:'🌱',c:s=>s.entries.length>=1},
+  {n:'Momentum',i:'📈',c:s=>s.entries.length>=5},
+  {n:'Dedicated',i:'📚',c:s=>s.entries.length>=10},
+  {n:'Scholar',i:'🎓',c:s=>s.entries.filter(e=>e.type==='education').length>=2},
+  {n:'Builder',i:'💼',c:s=>s.entries.filter(e=>e.type==='career').length>=3},
+  {n:'Collector',i:'🛠',c:s=>uSkills(s).size>=5},
+  {n:'Renaissance',i:'🎨',c:s=>uSkills(s).size>=15},
+  {n:'Specialist',i:'⚡',c:s=>lvlI(s.xp)>=3},
+];
+
+/* ═══ STATE ═══ */
+let S={entries:[],xp:0,filter:'all',pathId:'',diploma:'',year:'',onboarded:false,addedTiles:{}};
+let pickerCat='career';
+
+const $=id=>document.getElementById(id);
+const esc=s=>{if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML;};
+const uid=()=>'e'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+const uSkills=s=>{const set=new Set();s.entries.forEach(e=>(e.sk||[]).forEach(k=>set.add(k.trim().toLowerCase())));return set;};
+const lvl=xp=>{let l=LEVELS[0];for(const v of LEVELS)if(xp>=v.min)l=v;else break;return l;};
+const lvlI=xp=>{let i=0;for(let j=0;j<LEVELS.length;j++)if(xp>=LEVELS[j].min)i=j;return i;};
+const nxt=xp=>LEVELS.find(l=>l.min>xp)||null;
+const eXP=e=>e.type==='education'?(XP_ED[e.deg]||100):({career:250,skill:100,certification:200,course:120,foundation:50}[e.type]||100);
+const fD=d=>{if(!d)return'Present';const[y,m]=d.split('-');return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]+' '+y;};
+const yr=d=>d?+d.split('-')[0]:new Date().getFullYear();
+const TL={foundation:'Foundation',education:'Education',career:'Career',skill:'Skill',certification:'Certification',course:'Course'};
+const persist=()=>{try{localStorage.setItem('pf4',JSON.stringify(S));}catch(e){}};
+const load=()=>{try{const d=localStorage.getItem('pf4');if(d)S={...S,...JSON.parse(d)};}catch(e){}};
+const toast=(msg,cls='')=>{const t=$('pfToast');t.className='pf-toast '+cls;t.textContent=msg;requestAnimationFrame(()=>t.classList.add('show'));setTimeout(()=>t.classList.remove('show'),2400);};
+
+/* ═══ ONBOARDING ═══ */
+function buildInterestCards(){
+  $('obInterests').innerHTML=PATHS.map(p=>`<div class="pf-interest-card" data-id="${p.id}" onclick="PF.selInt('${p.id}',this)"><div class="icon">${p.icon}</div><div class="name">${p.name}</div><div class="desc">${p.desc}</div></div>`).join('');
+}
+function selInt(id,el){document.querySelectorAll('.pf-interest-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');S.pathId=id;$('obBtn2').disabled=false;}
+function valOb1(){const d=$('obDiploma').value,y=$('obYear').value;$('obBtn1').disabled=!(d&&y&&+y>=1960&&+y<=2030);}
+function obNext(step){
+  if(step===1){S.diploma=$('obDiploma').value;S.year=$('obYear').value;$('ob1').classList.add('hidden');$('ob2').classList.remove('hidden');}
+  else if(step===2){const p=PATHS.find(x=>x.id===S.pathId);$('ob3Foundation').textContent=`${S.diploma} — ${S.year}`;$('ob3Path').textContent=`Career path: ${p?p.name:''}`;$('ob2').classList.add('hidden');$('ob3').classList.remove('hidden');}
+}
+function obBack(step){if(step===2){$('ob2').classList.add('hidden');$('ob1').classList.remove('hidden');}if(step===3){$('ob3').classList.add('hidden');$('ob2').classList.remove('hidden');}}
+function obFinish(){
+  S.entries=[{id:uid(),type:'foundation',title:S.diploma,start:S.year+'-06',end:S.year+'-06',deg:'',desc:'Secondary education completed — the foundation of every career path.',sk:['Critical Thinking','Communication','Time Management']}];
+  S.xp=50;S.onboarded=true;S.addedTiles={};
+  $('ob3').classList.add('hidden');$('pfApp').classList.add('active');persist();render();
+  setTimeout(()=>toast('⚡ +50 XP — Welcome!'),400);
+}
+function reset(){if(!confirm('Clear timeline and start over?'))return;S={entries:[],xp:0,filter:'all',pathId:'',diploma:'',year:'',onboarded:false,addedTiles:{}};persist();$('pfApp').classList.remove('active');$('ob1').classList.remove('hidden');$('obDiploma').value='';$('obYear').value='';$('obBtn1').disabled=true;$('obBtn2').disabled=true;buildInterestCards();}
+
+/* ═══ RENDER ═══ */
+function render(){renderBLS();renderPicker();renderTimeline();renderStats();renderAch();renderProgs();renderBanner();persist();}
+function renderBanner(){const p=PATHS.find(x=>x.id===S.pathId);if(p){$('bannerIcon').textContent=p.icon;$('bannerName').textContent=p.name;}}
+function renderStats(){const l=lvl(S.xp),n=nxt(S.xp);const pct=n?((S.xp-l.min)/(n.min-l.min))*100:100;$('sXP').textContent=S.xp.toLocaleString();$('sLvl').textContent=l.n;$('sIcon').textContent=l.i;$('sBar').style.width=pct+'%';}
+
+function renderBLS(){
+  const b=BLS[S.pathId];if(!b){$('pfBLS').innerHTML='';return;}
+  $('pfBLS').innerHTML=`
+    <div class="pf-bls-header"><h3>Labor Market Outlook — ${esc(b.title)}</h3><span class="src">BLS May 2024</span></div>
+    <div class="pf-bls-grid">
+      <div class="pf-bls-item"><div class="pf-bls-label">Median Salary</div><div class="pf-bls-val accent">${b.median}</div><div class="pf-bls-sub">${esc(b.note)}</div></div>
+      <div class="pf-bls-item"><div class="pf-bls-label">Job Growth</div><div class="pf-bls-val green">${b.growth}</div><div class="pf-bls-sub">${b.period}</div></div>
+      <div class="pf-bls-item"><div class="pf-bls-label">Annual Openings</div><div class="pf-bls-val">${b.openings}</div><div class="pf-bls-sub">projected avg</div></div>
+    </div>
+    <div class="pf-bls-roles"><div class="lbl">Common Roles</div>${b.roles.map(r=>`<span class="pf-bls-role">${r}</span>`).join('')}</div>`;
+}
+
+function renderPicker(){
+  const tiles=TILES[S.pathId];if(!tiles)return;
+  const cats=['career','education','skill','course'];
+  $('pickerTabs').innerHTML=cats.map(c=>`<button class="pf-picker-tab ${c===pickerCat?'on':''}" onclick="PF.setCat('${c}')">${({career:'Career',education:'Education',skill:'Skills',course:'Courses'})[c]}</button>`).join('');
+  const list=tiles[pickerCat]||[];
+  $('pfTiles').innerHTML=list.map((t,i)=>{
+    const key=S.pathId+'_'+pickerCat+'_'+i;
+    const added=S.addedTiles[key];
+    return `<div class="pf-tile ${added?'added':''}" onclick="${added?'':'PF.addTile(\''+pickerCat+'\','+i+')'}">
+      <span class="badge ${pickerCat}">${({career:'Career',education:'Degree',skill:'Skill',course:'Course'})[pickerCat]}</span>
+      <button class="tile-add">${added?'✓':'+'}</button>
+      <div class="tile-title">${esc(t.title)}</div>
+      ${t.desc?`<div class="tile-meta">${esc(t.desc)}</div>`:''}
+      <div class="tile-skills">${(t.sk||[]).map(s=>`<span class="tile-sk">${s}</span>`).join('')}</div>
+      <div class="tile-xp">⚡ +${t.xp} XP</div>
+    </div>`;
+  }).join('');
+}
+
+function addTile(cat,i){
+  const tiles=TILES[S.pathId];if(!tiles)return;
+  const t=tiles[cat][i];if(!t)return;
+  const key=S.pathId+'_'+cat+'_'+i;
+  if(S.addedTiles[key])return;
+  const typeMap={career:'career',education:'education',skill:'skill',course:'course'};
+  const entry={id:uid(),type:typeMap[cat],title:t.title,start:'',end:'',deg:t.deg||'',desc:t.desc||'',sk:t.sk||[]};
+  const xp=t.xp||eXP(entry);
+  entry._xp=xp;
+  S.entries.push(entry);
+  const prev=lvlI(S.xp);S.xp+=xp;const now=lvlI(S.xp);
+  S.addedTiles[key]=true;
+  render();toast(`⚡ +${xp} XP`);
+  if(now>prev)setTimeout(()=>toast(`${lvl(S.xp).i} Level Up — ${lvl(S.xp).n}!`,'lvlup'),900);
+}
+
+function setCat(c){pickerCat=c;renderPicker();}
+
+function renderTimeline(){
+  const el=$('pfTimeline');
+  let list=[...S.entries];
+  if(!list.length){el.innerHTML=`<div class="pf-empty"><div class="icon">🗺️</div><h3>Tap tiles above to build your path</h3><p>Add career milestones, education, and skills.</p></div>`;return;}
+  list.sort((a,b)=>{
+    const order={foundation:0,education:1,career:2,skill:3,certification:4,course:5};
+    if(a.type==='foundation')return-1;if(b.type==='foundation')return 1;
+    return(order[a.type]||9)-(order[b.type]||9);
+  });
+  // Group: foundation first, then by type
+  let html='';
+  let lastType='';
+  list.forEach(e=>{
+    if(e.type!==lastType){
+      const label=e.type==='foundation'?'Starting Point':({education:'Education',career:'Career Milestones',skill:'Skills',certification:'Certifications',course:'Courses'}[e.type]||e.type);
+      html+=`<div class="pf-year"><span class="pf-year-label">${label}</span></div>`;
+      lastType=e.type;
+    }
+    const xp=e._xp||eXP(e);
+    const sk=(e.sk||[]).filter(s=>s.trim()).map(s=>`<span class="pf-skill">${esc(s.trim())}</span>`).join('');
+    const isFdn=e.type==='foundation';
+    html+=`<div class="pf-entry" data-t="${e.type}"><div class="pf-card ${isFdn?'foundation':''}">
+      <div class="pf-card-top">
+        <span class="pf-badge ${e.type}">${TL[e.type]}</span>
+        <div class="pf-actions"><button class="pf-act-btn del" onclick="PF.del('${e.id}')" title="Remove">✕</button></div>
+      </div>
+      <div class="pf-title">${esc(e.title)}${e.deg?` <span style="font-family:var(--sans);font-size:.66rem;color:var(--text-dim);font-weight:500">· ${esc(e.deg)}</span>`:''}</div>
+      ${e.start?`<div class="pf-dates">${fD(e.start)}${!isFdn?' — '+fD(e.end):''}</div>`:''}
+      ${e.desc?`<div class="pf-desc">${esc(e.desc)}</div>`:''}
+      ${sk?`<div class="pf-skills">${sk}</div>`:''}
+      <div class="pf-xp-tag">⚡ +${xp} XP</div>
+    </div></div>`;
+  });
+  el.innerHTML=html;
+}
+
+function del(id){
+  const e=S.entries.find(x=>x.id===id);if(!e||e.type==='foundation')return;
+  S.xp=Math.max(0,S.xp-(e._xp||eXP(e)));
+  S.entries=S.entries.filter(x=>x.id!==id);
+  // Unmark tile
+  Object.keys(S.addedTiles).forEach(k=>{/* leave as is — simpler to just leave them marked */});
+  render();
+}
+
+function renderAch(){
+  $('pfAch').innerHTML=ACHS.map(a=>{const on=a.c(S);return`<div class="pf-ach ${on?'earned':'locked'}"><span>${a.i}</span><span>${a.n}</span></div>`;}).join('');
+}
+
+function renderProgs(){
+  const progs=PITT[S.pathId]||[];
+  if(!progs.length){$('pfPrograms').style.display='none';return;}
+  $('pfPrograms').style.display='block';
+  const p=PATHS.find(x=>x.id===S.pathId);
+  $('progSub').textContent=`University of Pittsburgh online programs for ${p?p.name:'your path'}`;
+  $('pfProgScroll').innerHTML=progs.map((pr,i)=>`<div class="pf-prog">
+    <div class="pf-prog-school">${esc(pr.school)}</div>
+    <span class="pf-prog-badge ${pr.type}">${pr.type==='degree'?'Degree':'Certificate'}</span>
+    <div class="pf-prog-name">${esc(pr.name)}</div>
+    <div class="pf-prog-meta">${pr.format} · ${pr.dur}</div>
+    <div class="pf-prog-skills">${pr.sk.map(s=>`<span class="pf-prog-sk">${s}</span>`).join('')}</div>
+    <button class="pf-prog-add" onclick="PF.addProg(${i})">+ Add to Timeline</button>
+  </div>`).join('');
+}
+
+function addProg(i){
+  const progs=PITT[S.pathId]||[];const pr=progs[i];if(!pr)return;
+  const isD=pr.type==='degree';
+  const entry={id:uid(),type:isD?'education':'certification',title:pr.name,start:'',end:'',deg:isD?"Master's":'Certificate',desc:`${pr.school} · ${pr.format} · ${pr.dur}`,sk:pr.sk};
+  const xp=eXP(entry);entry._xp=xp;
+  S.entries.push(entry);const prev=lvlI(S.xp);S.xp+=xp;const now=lvlI(S.xp);
+  render();toast(`⚡ +${xp} XP`);
+  if(now>prev)setTimeout(()=>toast(`${lvl(S.xp).i} Level Up — ${lvl(S.xp).n}!`,'lvlup'),900);
+}
+
+/* ═══ INIT ═══ */
+function init(){
+  load();buildInterestCards();
+  $('obDiploma').addEventListener('change',valOb1);
+  $('obYear').addEventListener('input',valOb1);
+  if(S.onboarded&&S.entries.length){$('ob1').classList.add('hidden');$('pfApp').classList.add('active');render();}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){}});
+}
+init();
+
+return{obNext,obBack,obFinish,selInt,addTile,setCat,del,addProg,reset};
+})();
+</script>
+</body>
+</html>
